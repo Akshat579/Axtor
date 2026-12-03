@@ -1,4 +1,10 @@
 
+<h1 align="center">AXTOR</h1>
+
+<p align="center">
+  Innovation | Technology | Development
+</p>
+
 <p align="center">
   <img src="Axtor.jpg" width="100%" alt="Axtor Banner">
 </p>
@@ -10,12 +16,6 @@
 </p>
 
 ---
-
-<h1 align="center">AXTOR</h1>
-
-<p align="center">
-  Innovation | Technology | Development
-</p>
 
 ## About Axtor
 
