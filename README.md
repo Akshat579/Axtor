@@ -20,16 +20,6 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="#-overview"><kbd>Overview</kbd></a>
-  <a href="#%EF%B8%8F-hardware-architecture"><kbd>Hardware</kbd></a>
-  <a href="#-boot-experience--vector-intro"><kbd>Boot Sequence</kbd></a>
-  <a href="#-core-monitoring-engines"><kbd>Core Engines</kbd></a>
-  <a href="#-emergency-sos--gps-radar"><kbd>Emergency SOS</kbd></a>
-  <a href="#-offline-web-dashboard--reporting"><kbd>Web Dashboard</kbd></a>
-  <a href="#-tactical-hardware-utilities--power"><kbd>Tactical & Power</kbd></a>
-</p>
-
 ## Overview
 
 **AXTOR** (*Advanced eXtended Technology for Observation and Response*) is a standalone, multi-functional smart hardware system engineered around the **ESP32** microcontroller. It brings together real-time climate meteorology, air quality & toxicity analysis, clinical-grade physiological monitoring, GPS/GSM emergency response, tactical physical utilities, and two-way power management inside a single portable unit.
