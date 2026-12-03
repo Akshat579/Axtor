@@ -1,7 +1,13 @@
-<h1 align="center">AXTOR</h1>
+<h1 align="center">
+  <strong>A X T O R</strong>
+</h1>
 
 <p align="center">
-  <strong>Advanced eXtended Technology for Observation and Response</strong>
+  <sub><strong>BY AKSHAT SRIVASTAVA</strong></sub>
+</p>
+
+<p align="center">
+  <em>Standalone Multi-Functional Health, Environment & Emergency Response System</em>
 </p>
 
 <p align="center">
