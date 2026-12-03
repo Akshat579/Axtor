@@ -1,23 +1,55 @@
+
 <p align="center">
-  <img src="Axtor.jpg" width="100%" alt="Axtor Banner">
+  <img src="Axtor.jpg" width="100%" alt="Axtor Project Banner">
 </p>
 
+<h1 align="center">AXTOR</h1>
 
-# Axtor
+<p align="center">
+  Innovation | Technology | Development
+</p>
+
+---
+
+## About Axtor
 
 Welcome to Axtor!
 
-Axtor is a project repository dedicated to innovation, development, and technology.
+Axtor is a technology-driven project focused on innovation, development, and practical implementation of ideas.
 
-## About
-This repository contains the source code, resources, and documentation related to Axtor.
+This repository serves as the central place for project resources, source code, documentation, and future developments.
 
-## Features
-- Project development
-- Code management
-- Continuous improvements
+## Key Highlights
+
+- Innovative technology solutions
+- Project development and implementation
+- Source code and documentation
+- Continuous improvements and updates
+
+## Project Demonstration
+
+Watch the complete Axtor project demonstration on Instagram.
+
+<p align="center">
+  <a href="https://www.instagram.com/reel/DYELsbWxurA/">
+    <img src="Axtor.jpg" width="75%" alt="Watch Axtor Demonstration">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/reel/DYELsbWxurA/">
+    View Axtor Demonstration on Instagram
+  </a>
+</p>
+
+---
 
 ## Developer
+
 Akshat Srivastava
 
-[![Axtor Demonstration](https://img.youtube.com/vi/nSzd1a-QdEM/hqdefault.jpg)](https://youtu.be/nSzd1a-QdEM)
+---
+
+<p align="center">
+  Made with passion for innovation and technology.
+</p>
