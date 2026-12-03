@@ -179,7 +179,7 @@ AXTOR powers on with a multi-stage audiovisual sequence engineered to give the h
 
 ---
 
-## 🔦 Tactical Hardware, Utilities & Power
+## Tactical Hardware, Utilities & Power
 
 * **DS3231 RTC with Garbage Filter:** Battery-backed real-time clock keeps accurate time and date even when powered off or depleted, synchronized with the web app. A custom **Garbage Filter** rejects impossible hardware timestamps (e.g., `62 hours`) and safely retains the last valid time.
 * **Find My Device:** Activating this option on the web dashboard triggers a loud onboard buzzer alert to locate AXTOR indoors.
