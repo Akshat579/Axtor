@@ -1,5 +1,5 @@
 <h1 align="center">
-  <strong>A X T O R</strong>
+  <strong>AXTOR</strong>
 </h1>
 
 <p align="center">
