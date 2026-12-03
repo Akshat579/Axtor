@@ -21,15 +21,14 @@
 </p>
 
 <p align="center">
-  <a href="#-overview">Overview</a> •
-  <a href="#-hardware-architecture">Hardware</a> •
-  <a href="#-boot-experience--vector-intro">Boot Sequence</a> •
-  <a href="#-core-monitoring-engines">Core Engines</a> •
-  <a href="#-emergency-sos--gps-radar">Emergency SOS</a> •
-  <a href="#-offline-web-dashboard--reporting">Web Dashboard</a> •
-  <a href="#-tactical-hardware--power">Tactical & Power</a>
+  <a href="#-overview"><img src="https://img.shields.io/badge/Overview-161B22?style=flat-square" alt="Overview"></a>
+  <a href="#-hardware-architecture"><img src="https://img.shields.io/badge/Hardware-161B22?style=flat-square" alt="Hardware"></a>
+  <a href="#-boot-experience--vector-intro"><img src="https://img.shields.io/badge/Boot%20Sequence-161B22?style=flat-square" alt="Boot Sequence"></a>
+  <a href="#-core-monitoring-engines"><img src="https://img.shields.io/badge/Core%20Engines-161B22?style=flat-square" alt="Core Engines"></a>
+  <a href="#-emergency-sos--gps-radar"><img src="https://img.shields.io/badge/Emergency%20SOS-161B22?style=flat-square" alt="Emergency SOS"></a>
+  <a href="#-offline-web-dashboard--reporting"><img src="https://img.shields.io/badge/Web%20Dashboard-161B22?style=flat-square" alt="Web Dashboard"></a>
+  <a href="#-tactical-hardware--power"><img src="https://img.shields.io/badge/Tactical%20%26%20Power-161B22?style=flat-square" alt="Tactical & Power"></a>
 </p>
-
 ---
 
 ## Overview
