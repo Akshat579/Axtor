@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Core-ESP32-00f3ff?style=for-the-badge&logo=espressif&logoColor=00f3ff&labelColor=0d1117" alt="ESP32">
-  <img src="https://img.shields.io/badge/Display-SSD1306%20OLED-00d4ff?style=for-the-badge&labelColor=0d1117" alt="OLED">
-  <img src="https://img.shields.io/badge/Architecture-Offline%20Standalone%20AP-00b4d8?style=for-the-badge&labelColor=0d1117" alt="Offline AP">
-  <img src="https://img.shields.io/badge/Domain-Health%20%7C%20Environment%20%7C%20SOS-0096c7?style=for-the-badge&labelColor=0d1117" alt="Domain">
+  <img src="https://img.shields.io/badge/Core-ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white&labelColor=111827" alt="ESP32">
+  <img src="https://img.shields.io/badge/Display-SSD1306%20OLED-00F3FF?style=for-the-badge&labelColor=111827" alt="SSD1306 OLED">
+  <img src="https://img.shields.io/badge/Architecture-Offline%20Standalone%20AP-10B981?style=for-the-badge&logo=wifi&logoColor=white&labelColor=111827" alt="Offline AP">
+  <img src="https://img.shields.io/badge/Domain-Health%20%7C%20Climate%20%7C%20SOS-8B5CF6?style=for-the-badge&labelColor=111827" alt="Domain">
 </p>
 
 <p align="center">
@@ -17,146 +17,189 @@
 
 <p align="center">
   <a href="https://www.instagram.com/reel/DYELsbWxurA/">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Full%20Project%20Demonstration%20(7%E2%80%938%20Minutes)-ff2a5f?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0d1117" alt="Watch Full Project Demonstration">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Full%20Project%20Demonstration-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=111827" alt="Watch Full Project Demonstration">
   </a>
+</p>
+
+<p align="center">
+  <a href="#-overview">Overview</a> •
+  <a href="#-hardware-architecture">Hardware</a> •
+  <a href="#-boot-experience--vector-intro">Boot Sequence</a> •
+  <a href="#-core-monitoring-engines">Core Engines</a> •
+  <a href="#-emergency-sos--gps-radar">Emergency SOS</a> •
+  <a href="#-offline-web-dashboard--reporting">Web Dashboard</a> •
+  <a href="#-tactical-hardware--power">Tactical & Power</a>
 </p>
 
 ---
 
-## Overview
+## 📌 Overview
 
-**AXTOR** (*Advanced eXtended Technology for Observation and Response*) is a standalone, multi-functional smart hardware system powered by the **ESP32** microcontroller. It integrates real-time environmental sensing, air quality analysis, physiological health monitoring, GPS/GSM emergency response, tactical physical utilities, and two-way power management into a single portable device.
+**AXTOR** (*Advanced eXtended Technology for Observation and Response*) is a standalone, multi-functional smart hardware system engineered around the **ESP32** microcontroller. It brings together real-time climate meteorology, air quality & toxicity analysis, clinical-grade physiological monitoring, GPS/GSM emergency response, tactical physical utilities, and two-way power management inside a single portable unit.
 
-An onboard **SSD1306 OLED display** provides a 10-page interactive interface controlled via a multi-functional joystick, while a built-in **ESP32 Access Point** hosts a mobile-first, cyberpunk-futuristic web dashboard (`#00f3ff` cyan on deep black)—requiring **zero internet connection or external servers**.
+* **Dual-Interface Experience:** An onboard **SSD1306 OLED** provides a 10-page interactive interface navigated via a multi-functional joystick, while a built-in **ESP32 Access Point** serves a mobile-first, cyberpunk-futuristic web dashboard (`#00f3ff` glowing cyan on deep black).
+* **100% Standalone & Offline:** Requires zero external internet connectivity or cloud servers to operate, monitor, or generate reports.
 
 ---
 
-## Hardware Architecture
+## ⚙️ Hardware Architecture
 
-| Subsystem | Component / Module | Function |
+| Subsystem | Component / Module | Technical Role & Integration |
 | :--- | :--- | :--- |
-| **Core Controller** | **ESP32** | Concurrent task management, sensor processing, and local Wi-Fi AP web server |
-| **Display** | **SSD1306 OLED** | 10-page onboard UI, Vector Intro boot sequence, live metrics, and interactive digital face |
-| **Climate** | **DHT11** | Ambient temperature (°C / °F) and relative humidity (%) |
-| **Air Quality** | **MQ135** | Analog air-pollutant sensing (`0–4095`) mapped to AQI (`0–500`) |
-| **Pulse & Oximetry** | **MAX30100** | Blood oxygen (`SpO2`) and heart rate (`BPM`) on a **dedicated separate I2C bus** |
-| **Body Temperature** | **DS18B20 + Servo Motor** | Automated servo-positioned body temperature probe with `+1.2°C` calibration offset |
-| **Timekeeping** | **DS3231 RTC** | Battery-backed Real-Time Clock with custom garbage-value filtering |
-| **Emergency & Location** | **GPS (TinyGPS++) + SIM GSM** | Satellite radar, 5-second hold SOS trigger, and Google Maps / tower-based SMS alerts |
-| **Input & Audio** | **Joystick + Buzzer** | 10-page navigation, menu/scan controls, Cyber Tune, SOS siren, and Find My Device |
-| **Tactical Utilities** | **High-Power LED + Dual Laser Diodes** | Dedicated physical switches for emergency illumination and directional signalling |
-| **Power System** | **Li-ion Battery + TP4056** | Two-way charging system (device charging + emergency USB Power Bank output) |
+| **Core Controller** | **ESP32** | Concurrent multi-task execution, sensor orchestration, and local Wi-Fi AP web server |
+| **Onboard Display** | **SSD1306 OLED** | 10-page UI, Vector Intro boot sequence, animated digital face, live metrics, and 100% scan bars |
+| **Climate Sensor** | **DHT11** | Ambient temperature (°C / °F), relative humidity (%), and atmospheric condition tagging |
+| **Air Quality Sensor** | **MQ135** | Raw analog pollutant sensing (`0–4095`) mapped to standard AQI (`0–500`) |
+| **Pulse & Oximetry** | **MAX30100** | Red/IR optical blood oxygen (`SpO2`) and heart rate (`BPM`) on a **dedicated isolated I2C bus** |
+| **Body Temperature** | **DS18B20 + Servo Motor** | Automated servo-actuated thermal probe with `+1.2°C` surface calibration offset |
+| **Timekeeping** | **DS3231 RTC** | Battery-backed Real-Time Clock with custom garbage-value filter and real-time web sync |
+| **Emergency & Tracking** | **GPS (TinyGPS++) + SIM GSM** | Live satellite radar, 5-second hold SOS trigger, and Google Maps / cell-tower SMS fallback |
+| **Navigation & Audio** | **Joystick + Buzzer** | 10-page navigation, menu/scan controls, Cyber Tune, SOS siren, and Find My Device alert |
+| **Tactical Utilities** | **High-Power LED + 2× Laser Diodes** | Dedicated physical switches for emergency illumination and directional signalling |
+| **Power Management** | **High-Capacity Li-ion + TP4056** | Two-way charging architecture (external charging + emergency USB Power Bank output) |
 
 ---
 
-## Boot Experience — *Vector Intro*
+## 🚀 Boot Experience — *Vector Intro*
 
-AXTOR opens with a multi-stage audiovisual boot sequence designed to give the device an interactive identity:
+AXTOR opens with a multi-stage audiovisual sequence engineered to give the hardware a distinct personality:
 
-1. **Energy Ignition** — A central laser line expands rapidly outward across the OLED.
-2. **Calibration Phase** — Dual horizontal lines scan simultaneously from top and bottom.
-3. **Hardware Scan** — A vertical laser beam sweeps left-to-right, leaving randomized data traces.
-4. **Holographic Reveal & Audio** — `AXTOR` flickers into place with locking brackets while the buzzer plays a synchronized *Cyber Tune*, followed by a full-screen invert flash and a laser-scan reveal of `BY AKSHAT SRIVASTAVA`.
-5. **Interactive Digital Face** — An animated face opens its eyes, looks left and right **synchronized with the internal servo motor** (mimicking head movement), winks, and smiles.
+1. **Energy Ignition** — An intense central laser line emerges and expands rapidly outward across the OLED.
+2. **Calibration Phase** — Dual horizontal lines scan simultaneously from the top and bottom edges.
+3. **Hardware Scan** — A vertical laser beam sweeps left-to-right, leaving randomized data traces across the screen.
+4. **Holographic Reveal & Audio** — `AXTOR` flickers into place with closing locking brackets while the onboard buzzer plays a synchronized *Cyber Tune*, followed by a full-screen invert flash and a laser-scan reveal of `BY AKSHAT SRIVASTAVA`.
+5. **Interactive Digital Face** — A lifelike digital face opens its eyes, looks left and right **synchronized with the internal servo motor** (mimicking physical head movement), winks, and welcomes the user with a smile.
 
 ---
 
-## Core Engines & Analytical Capabilities
+## 🧠 Core Monitoring Engines
 
 ### 1. Climate Analysis Engine (`DHT11`)
-- **Onboard OLED:** Displays ambient temperature in °C and °F, humidity percentage, and condition classification (`Dry`, `Ideal`, `Humid`).
-- **Web Dashboard:** Features visual progress bars, **Dew Point**, and **Heat Index ("Feels Like")** calculated using the 9-variable **Rothfusz Regression** formula.
-- **AI Advice Panel:**
-  - `> 35°C` → Immediate hydration warning
-  - `> 80% Humidity` → Mould and discomfort alert
-  - `Extremely Dry` → Humidifier recommendation
-- **Remote Control:** Sensor can be toggled ON/OFF directly from the web interface.
+* **Onboard OLED:** Displays real-time temperature in **°C** and **°F**, humidity percentage, and instant status (`Dry`, `Ideal`, `Humid`).
+* **Web Dashboard Analytics:** Features visual progress bars along with two meteorological calculations:
+  * **Dew Point:** Determines exact atmospheric moisture and condensation temperature.
+  * **Heat Index ("Feels Like"):** Computed via the standard **9-variable Rothfusz Regression** formula combining temperature and humidity products/squares.
+* **AI Advice Panel:**
+
+| Condition Trigger | Automated Health & Environment Alert |
+| :--- | :--- |
+| **Temperature > 35°C** | Immediate hydration warning |
+| **Humidity > 80%** | Mould risk and discomfort alert |
+| **Extremely Dry Air** | Humidifier usage recommendation |
+
+* **Remote Control:** Sensor can be activated or deactivated anytime via the web interface.
+
+---
 
 ### 2. Air Quality Engine (`MQ135`)
-- **AQI Mapping:** Converts raw `0–4095` analog readings into a `0–500` Air Quality Index.
-- **Onboard Levels:** `Fresh Air`, `Moderate`, `Poor`, `Very Poor`, and `Dangerous`.
-- **Web Analytics:**
-  - **Estimated CO₂:** $\text{CO}_2\text{ (ppm)} = 400 + (\text{AQI} \times 2.5)$
-  - **VOCs Percentage:** Estimates Volatile Organic Compounds in the air.
-  - **Toxicity Index:** Classifies atmospheric risk as `Low`, `Medium`, or `High`.
-- **Remote Control:** Sensor can be toggled ON/OFF from the web dashboard.
+* **AQI Mapping:** Converts raw `0–4095` analog readings into a `0–500` Air Quality Index across five onboard levels: `Fresh Air`, `Moderate`, `Poor`, `Very Poor`, and `Dangerous`.
+* **Web Dashboard Analytics:**
+  * **Estimated CO₂:** $\text{CO}_2\text{ (ppm)} = 400 + (\text{AQI} \times 2.5)$
+  * **VOCs Percentage:** Estimates Volatile Organic Compounds in the surrounding air.
+  * **Toxicity Index:** Classifies atmospheric risk as `Low`, `Medium`, or `High`.
+* **Ventilation Protocol:**
 
-**Ventilation Protocol:**
-
-| AQI Range | Actionable Instruction |
+| AQI Range | Actionable Safety Instruction |
 | :--- | :--- |
-| `< 100` | Ventilation Not Required |
-| `100 – 199` | Open Windows |
-| `≥ 200` | Evacuate the Area Immediately |
+| **`< 100`** | Ventilation Not Required |
+| **`100 – 199`** | Open Windows |
+| **`> 200`** | Evacuate the Area Immediately |
+
+* **Remote Control:** Sensor can be toggled ON/OFF directly from the web dashboard.
+
+---
 
 ### 3. SpO2 & Cardiac Engine (`MAX30100`)
-- **Isolated Hardware Bus:** Connected on a separate I2C bus to eliminate signal interference with other peripherals.
-- **Scan Flow:** Joystick navigation to the SpO2 page, finger placement, 100% initialization progress bar, and live readout.
-- **Clinical Classifications:**
-  - **SpO2 (5 Categories):** `Optimal` (98–100%), `Normal` (95–97%), `Mild Hypoxaemia` (90–94%), `Moderate Hypoxaemia` (85–89%), `Severe Hypoxaemia` (< 85%).
-  - **Heart Rate (6 Zones):** Spans from `Bradycardia` to `Tachycardia`.
-- **8 Advanced Health Mini-Cards:**
-  1. **Cardiac Output** (Fick Equation): $\text{Cardiac Output (L/min)} = \frac{\text{BPM} \times 70}{1000}$
-  2. **Oxygen Delivery Index:** $\text{HbO}_2 \times \text{Cardiac Output}$
-  3. **Respiratory Rate Estimate** (derived from heart rate via Fick's physiological principle)
-  4. **Perfusion Index**
-  5. **Autonomic State** (Sympathetic Stress vs. Parasympathetic Rest)
-  6. **Stress Index** (`0–100` scale)
-  7. **Recovery Status**
-  8. **Cardiovascular Risk**
-- **Safety Alerts & Graphing:** Red emergency alert below `90%` SpO2, orange warning below `95%`, abnormal heart rate notifications, and a live **SpO2 History Chart** with a `95%` orange danger threshold line.
+* **Isolated I2C Bus:** Wired on a dedicated I2C bus to guarantee zero signal interference with other peripherals.
+* **Guided Scan Flow:** Navigate to the SpO2 page via joystick, place a finger on the sensor, and track the 100% initialization progress bar for live output.
+* **Clinical Classifications:**
+
+| Metric | Categories / Zones |
+| :--- | :--- |
+| **SpO2 (5 Levels)** | `Optimal` (98–100%) • `Normal` (95–97%) • `Mild Hypoxaemia` (90–94%) • `Moderate Hypoxaemia` (85–89%) • `Severe Hypoxaemia` (< 85%) |
+| **Heart Rate (6 Zones)** | Spans across 6 clinical zones from `Bradycardia` to `Tachycardia` |
+
+* **8 Advanced Health Mini-Cards (Web Dashboard):**
+
+| # | Metric | Formula / Clinical Basis |
+| :---: | :--- | :--- |
+| **1** | **Cardiac Output** | Fick Equation: $\text{Cardiac Output (L/min)} = \frac{\text{BPM} \times 70}{1000}$ *(70 mL average adult stroke volume)* |
+| **2** | **Oxygen Delivery Index** | $\text{HbO}_2 \times \text{Cardiac Output}$ *(tissue oxygen delivery per minute)* |
+| **3** | **Respiratory Rate Estimate** | Derived from heart rate via Fick's physiological principle |
+| **4** | **Perfusion Index** | Peripheral pulse strength indicator |
+| **5** | **Autonomic State** | Identifies **Sympathetic** (stress) vs. **Parasympathetic** (rest) state |
+| **6** | **Stress Index** | Real-time physiological stress score (`0–100`) |
+| **7** | **Recovery Status** | Current physiological recovery readiness |
+| **8** | **Cardiovascular Risk** | Composite cardiovascular risk evaluation |
+
+* **Safety Alerts & Live Graphing:** Triggers a **Red** emergency warning below `90%` SpO2, an **Orange** warning below `95%`, abnormal heart rate notifications, and plots a live **SpO2 History Chart** with an orange `95%` danger threshold line.
+
+---
 
 ### 4. Smart Body Temperature (`DS18B20` + Servo Mechanism)
-- **Automated Positioning:** Triggered via joystick or web app, the servo motor rotates to extend the DS18B20 probe for comfortable contact and retracts automatically after the scan.
-- **Calibration & Estimates:**
-  - Onboard OLED shows 100% scan progress bar and °C / °F with a `+1.2°C` surface-to-body calibration offset.
-  - **Core Temperature Estimate:** $\text{Surface Temp} + 0.4^\circ\text{C}$
-- **Web Thermal Analytics:** Tracks **Metabolic State** (`Normal Resting`, `Fever-Elevated`, `Conservation Mode`), **Thermal Variance**, **Session Average** (last 10 readings), and a live **Temperature History Chart** with an orange `37.5°C` fever threshold line.
+* **Automated Probe Positioning:** Triggered via joystick or web app, the internal servo rotates the DS18B20 probe outward for comfortable holding—even as a stationary unit—and retracts automatically once the reading completes.
+* **Precision Calibration & Thermal Analytics:**
+  * **Onboard OLED:** 100% scan progress bar with °C and °F output, applying a **`+1.2°C` calibration offset** to compensate for surface-to-body differential.
+  * **Core Temperature Estimate:** $\text{Core Temp} = \text{Surface Temp} + 0.4^\circ\text{C}$
+  * **Metabolic State:** Classifies into `Normal Resting`, `Fever-Elevated`, or `Conservation Mode`.
+  * **Trend Tracking:** Computes **Thermal Variance**, **Session Average** (last 10 readings), and plots a live **Temperature History Chart** with an orange `37.5°C` fever line.
 
 ---
 
-## Safety, Connectivity & Utility Systems
+## 🆘 Emergency SOS & GPS Radar
 
-### Emergency SOS & GPS Radar (`GPS` + `GSM`)
-- **Accidental-Trigger Protection:** Requires pressing and holding the joystick for **5 continuous seconds** on the SOS page (`Hold to Send` progress bar + slow pulsating siren). Can also be triggered from the web dashboard.
-- **Dual-Fallback Location SMS:** Sends an emergency SMS via GSM to a pre-designated number containing a **direct Google Maps link** (exact latitude/longitude). If indoors without GPS lock, it falls back to estimated location via nearby cellular towers and signal strength.
-- **GPS Radar Page:** Displays live satellite count, HDOP accuracy, altitude, and coordinates.
+* **5-Second Hold Safety Lock:** On the dedicated **Emergency SOS** page, pressing and holding the joystick continuously for **5 seconds** fills a smooth `Hold to Send` progress bar accompanied by a slow pulsating siren—eliminating false alarms from accidental touches. SOS can also be triggered remotely from the web dashboard.
+* **Dual-Fallback Alerting (`TinyGPS++` + `GSM`):**
+  * **Outdoor / GPS Lock:** Sends an Emergency SMS to a pre-designated contact containing a **one-tap Google Maps link** with exact latitude and longitude.
+  * **Indoor / No GPS Signal:** Automatically falls back to estimated location data derived from nearby cellular towers and signal strength.
+* **GPS Radar Page:** Displays live **Satellite Count**, **HDOP** (accuracy indicator), **Altitude**, and **Latitude/Longitude**.
 
-### Offline Wireless Console & Unified Web App
+---
 
-| Parameter | Details |
+## 🌐 Offline Web Dashboard & Reporting
+
+### Wireless Access Point Configuration
+
+| Parameter | Configuration |
 | :--- | :--- |
-| **Mode** | Standalone ESP32 Wi-Fi Access Point (No Internet Required) |
-| **SSID** | `AXTOR` |
+| **Mode** | Standalone ESP32 Wi-Fi Access Point *(Zero Internet Required)* |
+| **Network SSID** | `AXTOR` |
 | **Password** | `12345678` |
-| **Dashboard IP** | `http://192.168.4.2` |
+| **Dashboard URL** | `http://192.168.4.2` |
+| **UI Theme** | Mobile-first Cyberpunk-Futuristic (`#00f3ff` Cyan on Deep Black) |
 
-- **Network Console Page:** Displays live connected device count, credentials, and IP address. Shows a **Diamond Core** animation when connected, pulsating Wi-Fi waves when idle, and a **Wave Disconnect Animation** when disconnecting a client via joystick.
+* **Network Console Page:** Displays live connected device count, credentials, and IP address. Renders a **Diamond Core** animation when a client is connected, pulsating Wi-Fi waves when idle, and a **Wave Disconnect Animation** when disconnecting a device via joystick.
 
 ### One-Click Automated PDF Health Report
-- Pressing **Download Report** on the web dashboard generates a structured, timestamped HTML-to-PDF report across four sections: **Climate Analysis**, **Air Quality Analysis**, **Body Temperature Analysis**, and **SpO2 & Cardiac Analysis**.
-- Every metric is color-coded: **Green** (Normal), **Yellow** (Caution), and **Red** (Danger).
-
-### Additional Features, Timekeeping & Tactical Hardware
-- **DS3231 RTC:** Battery-backed real-time clock synchronized with the web app, protected by a custom **Garbage Filter** that rejects invalid hardware timestamps (e.g., 62 hours) and retains the last valid time.
-- **Find My Device:** Triggering this option on the web app sounds the onboard buzzer loudly for quick physical location.
-- **Wellness & Utility Menu:** Includes **Melodies**, **Stopwatch**, **Breathing Exercise**, **Display Mode**, and **Wake-Up Mode**.
-- **Tactical Controls:** Dedicated switches for a high-power **Emergency LED** and **Dual Laser Diodes** for signalling.
-- **Two-Way Power Management:** High-capacity Li-ion battery managed by a **TP4056** module—charges AXTOR externally and doubles as an emergency **USB Power Bank** for smartphones.
+* Clicking **Download Report** generates a structured, timestamped HTML-to-PDF report across four sections: **Climate Analysis**, **Air Quality Analysis**, **Body Temperature Analysis**, and **SpO2 & Cardiac Analysis**.
+* Every metric is automatically colour-coded for instant readability:
+  * 🟢 **Green** — Normal Range
+  * 🟡 **Yellow** — Caution Required
+  * 🔴 **Red** — Danger Zone
 
 ---
 
-## Repository Contents
+## 🔦 Tactical Hardware, Utilities & Power
+
+* **DS3231 RTC with Garbage Filter:** Battery-backed real-time clock keeps accurate time even when powered off or depleted, synchronized with the web app. A custom **Garbage Filter** rejects impossible hardware timestamps (e.g., `62 hours`) and safely retains the last valid time.
+* **Find My Device:** Activating this option on the web dashboard triggers a loud onboard buzzer alert to locate AXTOR indoors.
+* **Additional Features Menu:** Built-in life-companion utilities including **Melodies**, **Stopwatch**, **Breathing Exercise**, **Display Mode**, and **Wake-Up Mode**.
+* **Tactical Controls:** Dedicated physical switches for a high-power **Emergency Illumination LED** and **Two Laser Diodes** for directional signalling.
+* **Two-Way Power Management:** High-capacity Li-ion battery regulated by a **TP4056** module—charges AXTOR from external power and doubles as an emergency **USB Power Bank** to charge smartphones in remote or disaster scenarios.
+
+---
+
+## 📂 Repository Contents
 
 | File | Description |
 | :--- | :--- |
-| `Axtor.jpg` | Project banner image |
+| `Axtor.jpg` | Official project banner image |
 | `AXTOR_Documentation.pdf` | Complete technical overview and documentation report of AXTOR |
-| `README.md` | Structured project documentation and hardware/software breakdown |
+| `README.md` | Full hardware architecture, analytics, and system documentation |
 
 ---
 
-## Developer
+## 👨‍💻 Developer
 
 **Akshat Srivastava**
 
