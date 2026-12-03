@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Core-ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white&labelColor=111827" alt="ESP32">
-  <img src="https://img.shields.io/badge/Display-SSD1306%20OLED-00F3FF?style=for-the-badge&labelColor=111827" alt="SSD1306 OLED">
-  <img src="https://img.shields.io/badge/Architecture-Offline%20Standalone%20AP-10B981?style=for-the-badge&logo=wifi&logoColor=white&labelColor=111827" alt="Offline AP">
-  <img src="https://img.shields.io/badge/Domain-Health%20%7C%20Climate%20%7C%20SOS-8B5CF6?style=for-the-badge&labelColor=111827" alt="Domain">
+  <img src="https://img.shields.io/badge/Core-ESP32-0891B2?style=for-the-badge&logo=espressif&logoColor=00F3FF&labelColor=0D1117" alt="ESP32">
+  <img src="https://img.shields.io/badge/Display-SSD1306%20OLED-0891B2?style=for-the-badge&labelColor=0D1117" alt="SSD1306 OLED">
+  <img src="https://img.shields.io/badge/Architecture-Offline%20Standalone%20AP-0891B2?style=for-the-badge&labelColor=0D1117" alt="Offline AP">
+  <img src="https://img.shields.io/badge/Domain-Health%20%7C%20Climate%20%7C%20SOS-0891B2?style=for-the-badge&labelColor=0D1117" alt="Domain">
 </p>
 
 <p align="center">
