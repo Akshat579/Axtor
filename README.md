@@ -11,13 +11,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Core-ESP32-0891B2?style=for-the-badge&logo=espressif&logoColor=00F3FF&labelColor=0D1117" alt="ESP32">
-  <img src="https://img.shields.io/badge/Display-SSD1306%20OLED-0891B2?style=for-the-badge&labelColor=0D1117" alt="SSD1306 OLED">
-  <img src="https://img.shields.io/badge/Architecture-Offline%20Standalone%20AP-0891B2?style=for-the-badge&labelColor=0D1117" alt="Offline AP">
-  <img src="https://img.shields.io/badge/Domain-Health%20%7C%20Climate%20%7C%20SOS-0891B2?style=for-the-badge&labelColor=0D1117" alt="Domain">
-</p>
-
-<p align="center">
   <img src="Axtor.jpg" width="100%" alt="AXTOR Banner">
 </p>
 
@@ -39,7 +32,7 @@
 
 ---
 
-## 📌 Overview
+## Overview
 
 **AXTOR** (*Advanced eXtended Technology for Observation and Response*) is a standalone, multi-functional smart hardware system engineered around the **ESP32** microcontroller. It brings together real-time climate meteorology, air quality & toxicity analysis, clinical-grade physiological monitoring, GPS/GSM emergency response, tactical physical utilities, and two-way power management inside a single portable unit.
 
@@ -48,7 +41,7 @@
 
 ---
 
-## ⚙️ Hardware Architecture
+## Hardware Architecture
 
 | Subsystem | Component / Module | Technical Role & Integration |
 | :--- | :--- | :--- |
@@ -66,7 +59,7 @@
 
 ---
 
-## 🚀 Boot Experience — *Vector Intro*
+## Boot Experience — *Vector Intro*
 
 AXTOR powers on with a multi-stage audiovisual sequence engineered to give the hardware a distinct personality:
 
@@ -78,7 +71,7 @@ AXTOR powers on with a multi-stage audiovisual sequence engineered to give the h
 
 ---
 
-## 🧠 Core Monitoring Engines
+## Core Monitoring Engines
 
 ### 1. Climate Analysis Engine (`DHT11`)
 * **Onboard OLED:** Displays real-time temperature in **°C** and **°F**, humidity percentage, and instant atmospheric condition (`Dry`, `Ideal`, `Humid`).
@@ -152,7 +145,7 @@ AXTOR powers on with a multi-stage audiovisual sequence engineered to give the h
 
 ---
 
-## 🆘 Emergency SOS & GPS Radar
+## Emergency SOS & GPS Radar
 
 * **5-Second Hold Safety Lock:** On the dedicated **Emergency SOS** page, pressing and holding the joystick continuously for **5 seconds** fills a smooth `Hold to Send` progress bar accompanied by a slow pulsating siren—eliminating false alerts from accidental touches. SOS can also be triggered remotely from the web dashboard.
 * **Dual-Fallback Alerting (`TinyGPS++` + `GSM`):**
@@ -162,7 +155,7 @@ AXTOR powers on with a multi-stage audiovisual sequence engineered to give the h
 
 ---
 
-## 🌐 Offline Web Dashboard & Reporting
+## Offline Web Dashboard & Reporting
 
 ### Wireless Access Point Configuration
 
@@ -196,7 +189,7 @@ AXTOR powers on with a multi-stage audiovisual sequence engineered to give the h
 
 ---
 
-## 📂 Repository Contents
+## Repository Contents
 
 | File | Description |
 | :--- | :--- |
@@ -206,7 +199,7 @@ AXTOR powers on with a multi-stage audiovisual sequence engineered to give the h
 
 ---
 
-## 👨‍💻 Developer
+## Developer
 
 **Akshat Srivastava**
 
