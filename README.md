@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://www.instagram.com/reel/DYELsbWxurA/">
-    <img src="https://img.shields.io/badge/LIVE%20DEMO-%E2%96%B6%20WATCH%20FULL%20DEMONSTRATION-E1306C?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0D1117" alt="Watch Full Project Demonstration">
+    <img src="https://img.shields.io/badge/-%E2%96%B6%20WATCH%20FULL%20DEMONSTRATION-0891B2?style=for-the-badge&logo=instagram&logoColor=00F3FF&labelColor=0D1117" alt="Watch Full Project Demonstration">
   </a>
 </p>
 
