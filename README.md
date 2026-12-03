@@ -19,3 +19,5 @@ This repository contains the source code, resources, and documentation related t
 
 ## Developer
 Akshat Srivastava
+
+[![Axtor Demonstration](https://img.youtube.com/vi/nSzd1a-QdEM/hqdefault.jpg)](https://youtu.be/nSzd1a-QdEM)
