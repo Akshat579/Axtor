@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="Axtor.jpg" width="100%" alt="Axtor Banner">
+</p>
+
+
 # Axtor
 
 Welcome to Axtor!
